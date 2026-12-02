@@ -1,9 +1,9 @@
 import { Component, ElementRef, ViewChild, effect, inject } from '@angular/core';
-import { ChatStore } from '../core/chat.store';
-import { BlocksComponent } from '../shared/blocks.component';
-import { IconComponent } from '../shared/icon.component';
-import { ChatComposerComponent } from './chat/chat-composer.component';
-import { ChatEmptyStateComponent } from './chat/chat-empty-state.component';
+import { ChatStore } from '../../../core/state/chat.store';
+import { BlocksComponent } from '../../../shared/components/blocks.component';
+import { IconComponent } from '../../../shared/components/icon.component';
+import { ChatComposerComponent } from '../components/chat-composer.component';
+import { ChatEmptyStateComponent } from '../components/chat-empty-state.component';
 
 @Component({
   selector: 'app-chat-page',

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { ApiService } from '../core/api.service';
-import { Health } from '../core/models';
+import { ApiService } from '../../../core/services/api.service';
+import { Health } from '../../../core/models';
 
 @Component({
   selector: 'app-settings-page',

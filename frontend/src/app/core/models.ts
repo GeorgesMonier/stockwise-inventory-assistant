@@ -7,7 +7,9 @@ export interface KpiItem { label: string; value: string; hint?: string; tone?: '
 export interface KpisBlock { type: 'kpis'; items: KpiItem[]; }
 export type Block = TextBlock | TableBlock | ChartBlock | KpisBlock;
 
-export interface ChatMessage { id: number; role: 'user' | 'assistant'; blocks: Block[]; }
+export interface ConversationMessage { role: 'user' | 'assistant'; blocks: Block[]; }
+export interface ConversationDetail { id: string; title: string; messages: ConversationMessage[]; }
+export interface ChatMessage extends ConversationMessage { id: number; }
 export interface ChatResponse { conversation_id: string; blocks: Block[]; }
 export interface Section { block: Block; wide?: boolean; }
 export interface InsightsPage { kpis?: KpisBlock; sections: Section[]; }

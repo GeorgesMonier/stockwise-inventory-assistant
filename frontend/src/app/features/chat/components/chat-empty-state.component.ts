@@ -1,5 +1,5 @@
 import { Component, output } from '@angular/core';
-import { IconComponent } from '../../shared/icon.component';
+import { IconComponent } from '../../../shared/components/icon.component';
 
 const SUGGESTIONS = [
   '¿Qué productos están por debajo del stock mínimo?',

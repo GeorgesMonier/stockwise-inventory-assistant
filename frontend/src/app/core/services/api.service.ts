@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ChatResponse, ConversationSummary, Health, InsightsPage, TableBlock, ChatMessage, Block } from './models';
+import { Block, ChatResponse, ConversationDetail, ConversationSummary, Health, InsightsPage, TableBlock } from '../models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -25,8 +25,8 @@ export class ApiService {
   conversations(): Observable<ConversationSummary[]> {
     return this.http.get<ConversationSummary[]>(`${this.base}/conversations`);
   }
-  conversation(id: string): Observable<{ id: string; title: string; messages: { role: 'user' | 'assistant'; blocks: Block[] }[] }> {
-    return this.http.get<any>(`${this.base}/conversations/${id}`);
+  conversation(id: string): Observable<ConversationDetail> {
+    return this.http.get<ConversationDetail>(`${this.base}/conversations/${id}`);
   }
   deleteConversation(id: string): Observable<void> {
     return this.http.delete<void>(`${this.base}/conversations/${id}`);

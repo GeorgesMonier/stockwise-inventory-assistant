@@ -40,6 +40,8 @@ Si Ollama o ChromaDB no están disponibles, el asistente degrada con elegancia: 
 ## Calidad y pruebas
 
 El backend está organizado por responsabilidad en `api`, `services`, `repositories`, `infrastructure`, `core` y `data`.
+El frontend agrupa las páginas y componentes propios por funcionalidad en `features`, los componentes reutilizables en
+`shared/components`, y los servicios, modelos y estado compartido en `core`. El shell y la navegación están en `layout`.
 Para ejecutar las pruebas localmente:
 
 ```powershell

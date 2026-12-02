@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { ApiService } from '../core/api.service';
-import { ChatStore } from '../core/chat.store';
-import { ConversationSummary } from '../core/models';
-import { IconComponent } from '../shared/icon.component';
+import { ApiService } from '../../../core/services/api.service';
+import { ChatStore } from '../../../core/state/chat.store';
+import { ConversationSummary } from '../../../core/models';
+import { IconComponent } from '../../../shared/components/icon.component';
 
 @Component({
   selector: 'app-history-page',

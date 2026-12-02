@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ApiService } from '../core/api.service';
-import { InsightsPage as Insights } from '../core/models';
-import { BlocksComponent } from '../shared/blocks.component';
+import { ApiService } from '../../../core/services/api.service';
+import { InsightsPage as Insights } from '../../../core/models';
+import { BlocksComponent } from '../../../shared/components/blocks.component';
 
 /** Panel de control y Análisis: mismas piezas (KPIs, gráficos, tablas) que el chat. */
 @Component({

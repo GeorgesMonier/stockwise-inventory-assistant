@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { ApiService } from './api.service';
-import { Block, ChatMessage } from './models';
+import { ApiService } from '../services/api.service';
+import { Block, ChatMessage } from '../models';
 
 /** Estado del chat compartido: se conserva al navegar entre secciones. */
 @Injectable({ providedIn: 'root' })

@@ -1,5 +1,5 @@
 import { Component, ElementRef, ViewChild, input, output, signal } from '@angular/core';
-import { IconComponent } from '../../shared/icon.component';
+import { IconComponent } from '../../../shared/components/icon.component';
 
 @Component({
   selector: 'app-chat-composer',

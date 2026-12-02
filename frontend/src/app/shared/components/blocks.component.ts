@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Block, ChartBlock, KpisBlock, TableBlock, TextBlock } from '../core/models';
+import { Block, ChartBlock, KpisBlock, TableBlock } from '../../core/models';
 import { ChartComponent } from './chart.component';
 import { DataTableComponent } from './data-table.component';
 

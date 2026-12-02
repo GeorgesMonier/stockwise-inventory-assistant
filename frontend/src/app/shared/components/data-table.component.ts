@@ -1,5 +1,5 @@
 import { Component, computed, input, signal } from '@angular/core';
-import { TableBlock, Column } from '../core/models';
+import { TableBlock, Column } from '../../core/models';
 import { IconComponent } from './icon.component';
 
 @Component({

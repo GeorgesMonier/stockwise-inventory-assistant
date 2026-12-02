@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ApiService } from '../core/api.service';
-import { TableBlock } from '../core/models';
-import { DataTableComponent } from '../shared/data-table.component';
+import { ApiService } from '../../../core/services/api.service';
+import { TableBlock } from '../../../core/models';
+import { DataTableComponent } from '../../../shared/components/data-table.component';
 
 @Component({
   selector: 'app-table-page',

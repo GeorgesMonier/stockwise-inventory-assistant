@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, Input, OnChanges, OnDestroy, ViewChild } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
-import { ChartBlock } from '../core/models';
+import { ChartBlock } from '../../core/models';
 
 Chart.register(...registerables);
 const PALETTE = ['#2563ff', '#0b1f4d', '#38bdf8', '#7c9cff', '#1e40af', '#93c5fd', '#64748b', '#0ea5e9'];
