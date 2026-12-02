@@ -27,15 +27,34 @@ Angular (nginx) ──/api──▶ Flask ──▶ Spark SQL  (CSV → vistas t
                             └────▶ Ollama      (Qwen3 8B: enrutado + redacción · bge-m3: embeddings)
 ```
 
-Flujo de una pregunta (`backend/app/assistant.py`):
+Flujo de una pregunta (`backend/app/services/assistant.py`):
 
 1. **Enrutado.** ChromaDB recupera los ejemplos más parecidos y Qwen3 elige una *intención* del catálogo
-   (`intents.py`) con sus parámetros (periodo, límite, meses…). El modelo **no escribe SQL**: solo elige entre
+   (`backend/app/services/intents.py`) con sus parámetros (periodo, límite, meses…). El modelo **no escribe SQL**: solo elige entre
    consultas predefinidas, así las respuestas son predecibles y seguras.
-2. **Datos.** Spark SQL ejecuta la consulta (`analytics.py`) y devuelve bloques `text | table | chart | kpis`.
+2. **Datos.** Spark SQL ejecuta la consulta (`backend/app/services/analytics.py`) y devuelve bloques `text | table | chart | kpis`.
 3. **Redacción.** Qwen3 resume el resultado en 2-3 frases usando solo cifras reales (`LLM_NARRATE=false` lo desactiva).
 
 Si Ollama o ChromaDB no están disponibles, el asistente degrada con elegancia: ejemplo más parecido → palabras clave.
+
+## Calidad y pruebas
+
+El backend está organizado por responsabilidad en `api`, `services`, `repositories`, `infrastructure`, `core` y `data`.
+Para ejecutar las pruebas localmente:
+
+```powershell
+Set-Location backend
+python -m pip install -r requirements-dev.txt
+python -m compileall -q app
+python -m pytest
+
+Set-Location ..\frontend
+npm ci
+npm test
+npm run build
+```
+
+GitHub Actions ejecuta estas pruebas y la compilación de producción en cada push y pull request.
 
 ## API REST
 
@@ -52,18 +71,18 @@ Si Ollama o ChromaDB no están disponibles, el asistente degrada con elegancia: 
 ## Usar tus propios datos
 
 Reemplaza `products.csv` y `movements.csv` en el volumen `backend_data` (`/data`) conservando las columnas
-(ver cabecera de `backend/app/seed.py`) y pulsa *Regenerar*/reinicia el backend. Los datos de ejemplo se generan
+(ver cabecera de `backend/app/data/seed.py`) y pulsa *Regenerar*/reinicia el backend. Los datos de ejemplo se generan
 con fecha relativa a hoy.
 
 ## Añadir una nueva consulta
 
-1. Escribe `intent_<nombre>` en `analytics.py` (Spark SQL + bloques).
-2. Descríbelo en `INTENTS` y añade 2-3 ejemplos a `INTENT_EXAMPLES` (`intents.py`).
+1. Escribe `intent_<nombre>` en `backend/app/services/analytics.py` (Spark SQL + bloques).
+2. Descríbelo en `INTENTS` y añade 2-3 ejemplos a `INTENT_EXAMPLES` (`backend/app/services/intents.py`).
 
 ## Desarrollo sin Docker
 
 ```bash
 cd backend && pip install -r requirements.txt   # requiere Java 17
 DATA_DIR=./data OLLAMA_URL=http://localhost:11434 CHROMA_HOST=localhost python run.py
-cd frontend && npm install && npm start          # http://localhost:4200 (proxy a :5000)
+cd frontend && npm ci && npm start               # http://localhost:4200 (proxy a :5000)
 ```

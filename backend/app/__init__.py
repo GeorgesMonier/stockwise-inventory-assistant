@@ -4,15 +4,15 @@ from types import SimpleNamespace
 from flask import Flask
 from flask_cors import CORS
 
-from .analytics import Analytics
-from .assistant import Assistant
-from .config import Config
-from .db import ConversationStore
-from .llm import LLMService
-from .routes import api
-from .seed import ensure_data
-from .spark_service import SparkService
-from .vectors import VectorStore
+from .api.routes import api
+from .core.config import Config
+from .data.seed import ensure_data
+from .infrastructure.llm import LLMService
+from .infrastructure.spark_service import SparkService
+from .infrastructure.vectors import VectorStore
+from .repositories.conversation_store import ConversationStore
+from .services.analytics import Analytics
+from .services.assistant import Assistant
 
 
 def create_app():

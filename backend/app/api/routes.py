@@ -3,7 +3,7 @@ import os
 
 from flask import Blueprint, current_app, jsonify, request
 
-from .seed import generate
+from ..data.seed import generate
 
 log = logging.getLogger(__name__)
 api = Blueprint("api", __name__, url_prefix="/api")

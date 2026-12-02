@@ -42,6 +42,18 @@
             "development": { "buildTarget": "inventory-assistant:build:development" }
           },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "karmaConfig": "karma.conf.js",
+            "polyfills": ["zone.js", "zone.js/testing"],
+            "tsConfig": "tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": ["src/favicon.svg"],
+            "styles": ["src/styles.scss"],
+            "scripts": []
+          }
         }
       }
     }

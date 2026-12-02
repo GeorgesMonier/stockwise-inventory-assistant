@@ -6,7 +6,7 @@ import time
 
 import chromadb
 
-from .intents import INTENT_EXAMPLES
+from ..services.intents import INTENT_EXAMPLES
 
 log = logging.getLogger(__name__)
 
