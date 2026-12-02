@@ -15,7 +15,7 @@ import { BlocksComponent } from '../../../shared/components/blocks.component';
       @if (error()) {
         <div class="card msg">No se pudieron cargar los datos. Comprueba que el backend está en marcha.</div>
       } @else if (!data()) {
-        <div class="card msg">Calculando con Spark…</div>
+        <div class="card msg">Calculando…</div>
       } @else {
         @if (data()!.kpis) { <app-blocks [blocks]="[data()!.kpis!]" /> }
         <div class="grid">
