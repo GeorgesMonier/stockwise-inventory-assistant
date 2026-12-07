@@ -59,7 +59,10 @@ export class ChatComposerComponent {
     const message = this.draft().trim();
     if (!message || this.busy()) return;
     this.draft.set('');
-    if (this.box) this.box.nativeElement.style.height = 'auto';
+    if (this.box) {
+      this.box.nativeElement.value = '';
+      this.box.nativeElement.style.height = 'auto';
+    }
     this.messageSent.emit(message);
   }
 
