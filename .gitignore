@@ -6,5 +6,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 coverage/
-# Vídeos generados; el script fuente debe permanecer versionado.
-frontend/demo-recordings/
+# Se conserva la demo principal; otras grabaciones generadas se ignoran.
+frontend/demo-recordings/*
+!frontend/demo-recordings/stockwise-demo.webm
